@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thinkers – ayat_jaradat</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f0f0f5;
+  --glass:rgba(255,255,255,0.85);
+  --glass-border:rgba(100,80,160,0.1);
+  --accent1:#a05fff;
+  --accent2:#6eafff;
+  --text:#ffffff;
+  --muted:rgba(255,255,255,0.8);
+  --card-radius:16px;
+  --shadow:0 12px 30px rgba(0,0,0,0.06);
+  font-family:'Tajawal',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);line-height:1.55;font-family:'Tajawal',sans-serif;}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:1150px;margin:0 auto;padding:20px;}
+
+/* Landing Section */
+.landing{
+  position:relative;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:var(--text);
+  overflow:hidden;
+}
+.landing video{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+.landing::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.3),rgba(0,0,0,0.5));
+  z-index:-1;
+}
+.landing h1{
+  font-size:2.8rem;
+  text-shadow:0 4px 15px rgba(0,0,0,0.6);
+  animation:fadeInUp 1s ease forwards;
+}
+.landing p{
+  margin-top:12px;
+  font-size:1.3rem;
+  color:var(--muted);
+  text-shadow:0 3px 10px rgba(0,0,0,0.5);
+  animation:fadeInUp 1.5s ease forwards;
+}
+.cta-row{margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 2s ease forwards;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;
+  font-weight:600;transition:all .25s ease;cursor:pointer;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,0.2);}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;border:none;}
+
+/* Glassmorphism Cards */
+.glass{
+  background:var(--glass);
+  border-radius:var(--card-radius);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding:20px;
+  margin-bottom:20px;
+  transition:transform .3s ease,box-shadow .3s ease,opacity .5s ease;
+  opacity:0;
+}
+.glass.visible{opacity:1;}
+.glass:hover{transform:translateY(-10px) rotateX(2deg) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,0.25);}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px;}
+.card-title{font-weight:700;margin-bottom:8px;}
+
+/* Skills pills */
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.15);font-weight:600;color:#fff;transition:all .3s ease;}
+.pill:hover{transform:scale(1.1);background:linear-gradient(90deg,var(--accent1),var(--accent2));}
+
+/* Ticker/Marquee */
+.ticker{overflow:hidden;white-space:nowrap;margin-top:20px;border-radius:12px;padding:8px;background:rgba(0,0,0,0.2);}
+.marquee{display:inline-block;animation:marq 20s linear infinite;}
+@keyframes marq{0%{transform:translateX(100%);}100%{transform:translateX(-100%);}}
+
+/* Floating Widgets */
+.floating{position:fixed;left:20px;bottom:20px;display:flex;flex-direction:column;gap:12px;z-index:999;}
+.floating a{width:60px;height:60px;border-radius:16px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,0.2);transition:all .25s ease;}
+.floating a:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.3);}
+
+/* Contact Form */
+form{display:flex;flex-direction:column;gap:12px;}
+input,textarea{padding:12px;border-radius:12px;border:none;background:rgba(255,255,255,0.15);color:#fff;transition:all .3s ease;}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 10px rgba(255,255,255,0.7);}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+button{cursor:pointer;border:none;}
+footer{text-align:center;margin-top:40px;color:var(--muted);font-size:14px;padding:20px 0;}
+
+/* Animations */
+@keyframes fadeInUp{
+  0%{opacity:0;transform:translateY(30px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){.landing h1{font-size:2rem;}.landing p{font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<!-- Floating Widgets -->
+<div class="floating">
+  <a href="https://wa.me/962796030016" target="_blank" title="واتساب">📱</a>
+  <a href="https://instagram.com/Thinkers" target="_blank" title="@thinkers">📸</a>
+  <a href="https://www.linkedin.com/in/ayat-jaradat" target="_blank" title="LinkedIn">💼</a>
+</div>
+
+<!-- Landing Section -->
+<section class="landing">
+  <video autoplay muted loop playsinline>
+    <source src="https://player.vimeo.com/external/449563175.sd.mp4?s=1fa3d5d9f6d2c99f3c33c0b7a1cde87b" type="video/mp4">
+    <source src="https://www.videvo.net/videvo_files/converted/2016_07/preview/160708_01_Laptop_1080p.webm" type="video/webm">
+    متصفحك لا يدعم الفيديو
+  </video>
+  <div>
+    <h1>Thinkers – ayat_jaradat</h1>
+    <p>اسم Thinkers بحد ذاته يحمل طابع الرقي والإبداع والتفكير، وهي مبادرة تطوعية تهدف إلى رقي المجتمع.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn primary">🖥️ عرض المشاريع</a>
+      <a href="#contact" class="btn">📩 تواصل معي</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- Skills & Projects -->
+  <section id="projects">
+    <div class="glass">
+      <div class="card-title">المهارات</div>
+      <div class="skills">
+        <span class="pill">تصميم جرافيك</span>
+        <span class="pill">مونتاج</span>
+        <span class="pill">إدارة مشاريع</span>
+        <span class="pill">تكنولوجيا</span>
+        <span class="pill">أفكار ذكية</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="glass">
+        <div class="card-title">مشروع: فيديو ترويجي</div>
+        <p>مونتاج فيديو ترويجي وتنفيذ حملة مرئية.</p>
+        <div class="cta-row">
+          <a href="#" class="btn">🔗 معاينة</a>
+          <a href="#" class="btn primary">💾 تحميل</a>
+        </div>
+      </div>
+
+      <div class="glass">
